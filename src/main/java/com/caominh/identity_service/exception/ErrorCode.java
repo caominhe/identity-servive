@@ -2,20 +2,26 @@ package com.caominh.identity_service.exception;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 
 @Getter
 @AllArgsConstructor
+@NoArgsConstructor
 public enum ErrorCode {
 
-    UNCATEGORIZED_EXCEPTION(999,"Uncategorized Exception!"),
-    USER_EXISTED(1001, "User Existed!"),
-    USER_NOT_EXISTED(1001, "User NOT Existed!"),
-    USERNAME_INVALID(1003, "Username must be at least 8 characters"),
-    PASSWORD_INVALID(1004, "Password must be at least 8 characters"),
-    UNAUTHENTICATED(1006,"UN_Authenticated!")
+    UNCATEGORIZED_EXCEPTION(9999,"Uncategorized Exception!", HttpStatus.INTERNAL_SERVER_ERROR),
+    USER_EXISTED(1001, "User Existed!",HttpStatus.BAD_REQUEST),
+    USER_NOT_EXISTED(1001, "User NOT Existed!",HttpStatus.NOT_FOUND),
+    USERNAME_INVALID(1003, "Username must be at least 8 characters",HttpStatus.BAD_REQUEST),
+    PASSWORD_INVALID(1004, "Password must be at least 8 characters",HttpStatus.BAD_REQUEST),
+    UNAUTHENTICATED(1006,"UN_Authenticated!",HttpStatus.UNAUTHORIZED),
+    UNAUTHORIZED(1007,"You don't have permission", HttpStatus.FORBIDDEN)
     ;
 
     private int code;
     private String message;
+    private HttpStatusCode statusCode;
 
 }
