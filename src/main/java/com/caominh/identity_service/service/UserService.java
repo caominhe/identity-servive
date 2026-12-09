@@ -52,7 +52,8 @@ public class UserService {
     }
 
 
-    @PreAuthorize("hasRole('ADMIN')")
+//    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('APPROVE_DATA')")
     public List<UserResponse> getUsers() {
         log.info("In method get all Users");
         return userRepository.findAll().stream()
