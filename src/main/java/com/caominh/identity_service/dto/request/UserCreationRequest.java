@@ -1,5 +1,6 @@
 package com.caominh.identity_service.dto.request;
 
+import com.caominh.identity_service.validateion.DobConstraint;
 import jakarta.validation.constraints.Size;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -17,5 +18,7 @@ public class UserCreationRequest {
     String password;
     String firstName;
     String lastName;
+
+    @DobConstraint(min= 18, message = "INVALID_DOB")
     LocalDate dob;
 }

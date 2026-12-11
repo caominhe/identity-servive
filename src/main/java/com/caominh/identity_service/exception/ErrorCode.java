@@ -17,7 +17,8 @@ public enum ErrorCode {
     USERNAME_INVALID(1003, "Username must be at least 8 characters",HttpStatus.BAD_REQUEST),
     PASSWORD_INVALID(1004, "Password must be at least 8 characters",HttpStatus.BAD_REQUEST),
     UNAUTHENTICATED(1006,"UN_Authenticated!",HttpStatus.UNAUTHORIZED),
-    UNAUTHORIZED(1007,"You don't have permission", HttpStatus.FORBIDDEN)
+    UNAUTHORIZED(1007,"You don't have permission", HttpStatus.FORBIDDEN),
+    INVALID_DOB(1008, "Invalid date of birth", HttpStatus.BAD_REQUEST)
     ;
 
     private int code;
