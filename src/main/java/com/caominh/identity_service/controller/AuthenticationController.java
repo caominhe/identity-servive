@@ -3,6 +3,7 @@ package com.caominh.identity_service.controller;
 
 import com.caominh.identity_service.dto.request.AuthenticationRequest;
 import com.caominh.identity_service.dto.request.IntrospectRequest;
+import com.caominh.identity_service.dto.request.LogoutRequest;
 import com.caominh.identity_service.dto.response.ApiResponse;
 import com.caominh.identity_service.dto.response.AuthenticationResponse;
 import com.caominh.identity_service.dto.response.IntrospectResponse;
@@ -42,5 +43,15 @@ public class AuthenticationController {
                 .result(result)
                 .build();
     }
+
+    @PostMapping("/logout")
+    ApiResponse<Void> logout(@RequestBody LogoutRequest request)
+            throws ParseException, JOSEException {
+
+        authenticationService.logout(request);
+
+        return ApiResponse.<Void>builder().build();
+    }
+
 
 }
