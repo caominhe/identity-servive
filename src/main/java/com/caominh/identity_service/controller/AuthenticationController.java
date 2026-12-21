@@ -4,6 +4,7 @@ package com.caominh.identity_service.controller;
 import com.caominh.identity_service.dto.request.AuthenticationRequest;
 import com.caominh.identity_service.dto.request.IntrospectRequest;
 import com.caominh.identity_service.dto.request.LogoutRequest;
+import com.caominh.identity_service.dto.request.RefreshRequest;
 import com.caominh.identity_service.dto.response.ApiResponse;
 import com.caominh.identity_service.dto.response.AuthenticationResponse;
 import com.caominh.identity_service.dto.response.IntrospectResponse;
@@ -34,7 +35,7 @@ public class AuthenticationController {
     }
 
     @PostMapping("/introspect")
-    ApiResponse<IntrospectResponse> authenticate(@RequestBody IntrospectRequest request)
+    ApiResponse<IntrospectResponse> introspect(@RequestBody IntrospectRequest request)
             throws ParseException, JOSEException {
 
         var result= authenticationService.introspect(request);
@@ -51,6 +52,15 @@ public class AuthenticationController {
         authenticationService.logout(request);
 
         return ApiResponse.<Void>builder().build();
+    }
+
+    @PostMapping("/refresh")
+    ApiResponse<AuthenticationResponse> refreshToken(@RequestBody RefreshRequest request)
+            throws ParseException, JOSEException {
+
+        authenticationService.refreshToken(request);
+
+        return ApiResponse.<AuthenticationResponse>builder().build();
     }
 
 
